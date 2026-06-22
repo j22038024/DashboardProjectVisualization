@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Australia Police Enforcement — Alcohol & Drug Statistics</title>
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════ TOP NAV ══════════ -->
+  <nav class="topnav">
+    <span class="nav-brand">Australia Enforcement</span>
+    <div class="nav-divider"></div>
+    <button class="nav-btn active" data-page="home">Home</button>
+    <button class="nav-btn" data-page="alcohol">Alcohol Testing</button>
+    <button class="nav-btn" data-page="drugs">Drug Testing</button>
+    <button class="nav-btn" data-page="demo">Demographics</button>
+    <button class="nav-btn" data-page="jur">By Jurisdiction</button>
+    <span class="nav-right">2008 – 2024</span>
+  </nav>
+
+  <!-- ══════════ HOME PAGE ══════════ -->
+  <div class="page active" id="page-home">
+    <div class="home">
+      <div class="home-eyebrow">Australian Institute of Criminology</div>
+      <div class="home-title">Alcohol &amp; Drug<br><strong>Enforcement Dashboard</strong></div>
+      <div class="home-sub">Roadside enforcement statistics across all 8 Australian states and territories — 17 years of data, 2008 to 2024.</div>
+      <div class="home-divider"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-num">10.3M</div>
+          <div class="kpi-label">Breath tests conducted, 2024</div>
+          <div class="kpi-delta neg">↓ 36% below 2014 peak</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">500.7K</div>
+          <div class="kpi-label">Drug tests conducted, 2024</div>
+          <div class="kpi-delta pos">↑ 443% growth since 2008</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">−52%</div>
+          <div class="kpi-label">Drop in positive breath tests, 2008 → 2021</div>
+          <div class="kpi-delta neu">114,442 → 53,483</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">+1,966%</div>
+          <div class="kpi-label">Stage 1 drug positives growth, 2008 → 2024</div>
+          <div class="kpi-delta neg">2,413 → 49,831</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin-top:1px">
+        <div class="kpi">
+          <div class="kpi-num">89,254</div>
+          <div class="kpi-label">Total drug positives, all stages, 2024</div>
+          <div class="kpi-delta neg">Stages 1 + 2 + 3 combined</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">43%</div>
+          <div class="kpi-label">NSW share of national drug detections</div>
+          <div class="kpi-delta neg">38,774 of 89,254</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">26,363</div>
+          <div class="kpi-label">Detections, 26–39 age group, all years</div>
+          <div class="kpi-delta neu">Highest of any age group</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">0.50%</div>
+          <div class="kpi-label">Positive breath rate in 2020 (historic low)</div>
+          <div class="kpi-delta pos">Down from 0.89% in 2008</div>
+        </div>
+      </div>
+
+      <div class="home-meta">
+        <div class="meta-item"><span class="meta-label">Source</span><span class="meta-val">Australian Institute of Criminology</span></div>
+        <div class="meta-item"><span class="meta-label">Coverage</span><span class="meta-val">8 states &amp; territories</span></div>
+        <div class="meta-item"><span class="meta-label">Period</span><span class="meta-val">2008 – 2024</span></div>
+        <div class="meta-item"><span class="meta-label">Project</span><span class="meta-val">Group 14 — KNIME Workflow</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ ALCOHOL PAGE ══════════ -->
+  <div class="page" id="page-alcohol">
+    <div class="section-layout">
+      <div class="sidebar">
+        <div>
+          <div class="sb-label">Analysis</div>
+          <div class="sb-title">Alcohol Testing</div>
+          <div class="sb-desc">Breath testing is the primary detection tool for drink-driving. Despite COVID-19 disruptions, positive detection rates are at historic lows.</div>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-stats">
+          <div><div class="sb-stat-num">16.2M</div><div class="sb-stat-label">Peak tests, 2014</div></div>
+          <div><div class="sb-stat-num">7.3M</div><div class="sb-stat-label">COVID low, 2020</div></div>
+          <div><div class="sb-stat-num">−52%</div><div class="sb-stat-label">Positive drop 2008–21</div></div>
+          <div><div class="sb-stat-num">0.50%</div><div class="sb-stat-label">Positive rate, 2020</div></div>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="finding">
+          <div class="finding-tag">Key finding</div>
+          <div class="finding-text">Positive detections fell <strong>52%</strong> from 114,442 (2008) to 53,483 (2021). The rate declined even when test volumes dropped — evidence of genuine behaviour change.</div>
+        </div>
+        <div class="finding">
+          <div class="finding-tag">COVID impact</div>
+          <div class="finding-text">2020 saw a <strong>52% single-year drop</strong> in tests (15.2M → 7.3M). Recovery to 10.3M in 2024 is still 36% below the 2014 peak of 16.2M.</div>
+        </div>
+        <div class="finding">
+          <div class="finding-tag">Detection rate</div>
+          <div class="finding-text">The positive rate fell from <strong>0.89% to 0.50%</strong> — near-halving regardless of testing volume changes.</div>
+        </div>
+      </div>
+      <div class="main">
+        <div class="filter-toolbar">
+          <span class="filter-toolbar-label">Filter by year range:</span>
+          <select id="alc-from" class="year-select"></select>
+          <span class="filter-toolbar-sep">to</span>
+          <select id="alc-to" class="year-select"></select>
+          <button class="reset-link" onclick="resetAlcRange()">Reset range</button>
+          <span class="filter-toolbar-result" id="alc-range-result"></span>
+        </div>
+        <div class="row-2">
+          <div class="panel">
+            <div class="panel-title">Breath tests conducted — 2008 to 2024</div>
+            <div class="panel-sub">National annual totals. Lighter bars = COVID years 2020–21.</div>
+            <div class="chart-area h-150" id="chart-alc-volume"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Positive breath tests — 2008 to 2022</div>
+            <div class="panel-sub">Consistent 14-year decline — 52% reduction overall.</div>
+            <div class="chart-area h-150" id="chart-alc-positive"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Positive detection rate (%) — 2008 to 2022</div>
+          <div class="panel-sub">Positives as a share of total tests per year. A steady structural decline regardless of volume fluctuations.</div>
+          <div class="chart-area h-120" id="chart-alc-rate"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Year-by-year breath testing data</div>
+          <div class="table-toolbar">
+            <div class="panel-sub" style="margin-bottom:0">Click any column header to sort. Tests, positives and rate for every year on record.</div>
+            <button class="reset-link" onclick="resetTable('alc')">Reset order</button>
+          </div>
+          <div class="table-grid">
+            <table class="data-table" id="alc-table-1-wrap">
+              <thead><tr>
+                <th class="sortable" data-table="alc" data-col="year">Year</th>
+                <th class="sortable" data-table="alc" data-col="tests" style="text-align:right">Tests</th>
+                <th class="sortable" data-table="alc" data-col="positives" style="text-align:right">Positives</th>
+                <th class="sortable" data-table="alc" data-col="rate" style="text-align:right">Rate</th>
+              </tr></thead>
+              <tbody id="alc-table-1"></tbody>
+            </table>
+            <table class="data-table" id="alc-table-2-wrap">
+              <thead><tr>
+                <th class="sortable" data-table="alc" data-col="year">Year</th>
+                <th class="sortable" data-table="alc" data-col="tests" style="text-align:right">Tests</th>
+                <th class="sortable" data-table="alc" data-col="positives" style="text-align:right">Positives</th>
+                <th class="sortable" data-table="alc" data-col="rate" style="text-align:right">Rate</th>
+              </tr></thead>
+              <tbody id="alc-table-2"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ DRUGS PAGE ══════════ -->
+  <div class="page" id="page-drugs">
+    <div class="section-layout">
+      <div class="sidebar">
+        <div>
+          <div class="sb-label">Analysis</div>
+          <div class="sb-title">Drug Testing</div>
+          <div class="sb-desc">The fastest-growing area of enforcement. Three detection stages: Stage 1 roadside indicator, Stage 2 confirmatory, Stage 3 laboratory toxicology.</div>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-stats">
+          <div><div class="sb-stat-num">500.7K</div><div class="sb-stat-label">Tests, 2024</div></div>
+          <div><div class="sb-stat-num">49,831</div><div class="sb-stat-label">Stage 1 positives</div></div>
+          <div><div class="sb-stat-num">7,238</div><div class="sb-stat-label">Stage 2 confirmed</div></div>
+          <div><div class="sb-stat-num">32,185</div><div class="sb-stat-label">Stage 3 lab</div></div>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="finding">
+          <div class="finding-tag">Growth</div>
+          <div class="finding-text">Drug testing grew <strong>443%</strong> from 92K (2008) to 500K (2024). The steepest rise was 2014–15, when volumes nearly doubled following NSW and Victoria policy expansions.</div>
+        </div>
+        <div class="finding">
+          <div class="finding-tag">Positives surge</div>
+          <div class="finding-text">Stage 1 positives grew <strong>1,966%</strong> in 16 years. Since 2017 counts have stabilised at 43K–50K, suggesting testing capacity may be approaching a ceiling.</div>
+        </div>
+        <div class="finding">
+          <div class="finding-tag">Confirmation rate</div>
+          <div class="finding-text">Stage 3 laboratory confirms <strong>36%</strong> of all detections — validating the accuracy of Stage 1 roadside screening.</div>
+        </div>
+      </div>
+      <div class="main">
+        <div class="filter-toolbar">
+          <span class="filter-toolbar-label">Filter by year range:</span>
+          <select id="drug-from" class="year-select"></select>
+          <span class="filter-toolbar-sep">to</span>
+          <select id="drug-to" class="year-select"></select>
+          <button class="reset-link" onclick="resetDrugRange()">Reset range</button>
+          <span class="filter-toolbar-result" id="drug-range-result"></span>
+        </div>
+        <div class="row-2">
+          <div class="panel">
+            <div class="panel-title">Drug tests conducted — 2008 to 2024</div>
+            <div class="panel-sub">Unbroken 443% growth over 16 years.</div>
+            <div class="chart-area h-150" id="chart-drug-volume"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Stage 1 positive detections — 2008 to 2024</div>
+            <div class="panel-sub">From 2,413 to 49,831 — a 1,966% rise.</div>
+            <div class="chart-area h-150" id="chart-drug-stage1"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Detection stage breakdown — 2024 (89,254 total positives)</div>
+          <div class="panel-sub">Proportional split across the three detection stages.</div>
+          <div style="display:flex; align-items:center; gap:24px; padding-top:4px;">
+            <div id="chart-drug-donut" style="width:110px; height:110px; flex-shrink:0;"></div>
+            <div style="flex:1" id="drug-methods-legend"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Year-by-year drug testing data</div>
+          <div class="table-toolbar">
+            <div class="panel-sub" style="margin-bottom:0">Click any column header to sort. Tests conducted vs Stage 1 positive detections, all years.</div>
+            <button class="reset-link" onclick="resetTable('drug')">Reset order</button>
+          </div>
+          <div class="table-grid">
+            <table class="data-table">
+              <thead><tr>
+                <th class="sortable" data-table="drug" data-col="year">Year</th>
+                <th class="sortable" data-table="drug" data-col="tests" style="text-align:right">Tests conducted</th>
+                <th class="sortable" data-table="drug" data-col="positives" style="text-align:right">Stage 1 positives</th>
+              </tr></thead>
+              <tbody id="drug-table-1"></tbody>
+            </table>
+            <table class="data-table">
+              <thead><tr>
+                <th class="sortable" data-table="drug" data-col="year">Year</th>
+                <th class="sortable" data-table="drug" data-col="tests" style="text-align:right">Tests conducted</th>
+                <th class="sortable" data-table="drug" data-col="positives" style="text-align:right">Stage 1 positives</th>
+              </tr></thead>
+              <tbody id="drug-table-2"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ DEMOGRAPHICS PAGE ══════════ -->
+  <div class="page" id="page-demo">
+    <div class="section-layout">
+      <div class="sidebar">
+        <div>
+          <div class="sb-label">Analysis</div>
+          <div class="sb-title">Demographics</div>
+          <div class="sb-desc">Age group breakdown of positive breath test detections across 2008–2022. Adults aged 26–64 account for 73% of all detections.</div>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-stats">
+          <div><div class="sb-stat-num">26,363</div><div class="sb-stat-label">Age 26–39</div></div>
+          <div><div class="sb-stat-num">24,633</div><div class="sb-stat-label">Age 40–64</div></div>
+          <div><div class="sb-stat-num">15,132</div><div class="sb-stat-label">Age 17–25</div></div>
+          <div><div class="sb-stat-num">73%</div><div class="sb-stat-label">Share: 26–64</div></div>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="finding">
+          <div class="finding-tag">Dominant cohort</div>
+          <div class="finding-text">The <strong>26–39 group</strong> leads at 26,363 detections (38%), followed by 40–64 (35%). Drink-driving spans the full working-age population, not just youth.</div>
+        </div>
+        <div class="finding">
+          <div class="finding-tag">Youth risk</div>
+          <div class="finding-text"><strong>17–25 year olds</strong> represent 22% of detections but are over-represented relative to their share of registered drivers — a priority for road safety campaigns.</div>
+        </div>
+        <div class="finding">
+          <div class="finding-tag">Outliers</div>
+          <div class="finding-text">Under-16s had only <strong>116 total detections</strong> across all years. Seniors (65+) at 4.5% are a growing cohort worth monitoring.</div>
+        </div>
+      </div>
+      <div class="main">
+        <div class="row-2">
+          <div class="panel">
+            <div class="panel-title">Positive breath tests by age group</div>
+            <div class="panel-sub">Total detections, 2008–2022, all jurisdictions. Click a group to isolate it across all charts.</div>
+            <div class="chart-area h-150" id="chart-demo-bar"></div>
+            <div class="filter-row" id="demo-filters"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Proportional share by age group</div>
+            <div class="panel-sub">26–39 owns 38% of all classified detections.</div>
+            <div style="display:flex; align-items:center; gap:20px; padding-top:8px;">
+              <div id="chart-demo-donut" style="width:120px; height:120px; flex-shrink:0;"></div>
+              <div style="flex:1" id="demo-legend"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Ranked breakdown — 69,341 total detections</div>
+          <div class="table-toolbar">
+            <div class="panel-sub" style="margin-bottom:0">Proportional bars scaled to the highest group. Click table headers to sort.</div>
+            <button class="reset-link" onclick="resetTable('demo')">Reset order</button>
+          </div>
+          <div class="row-2" style="margin-top:8px">
+            <div id="demo-rank"></div>
+            <table class="data-table">
+              <thead><tr>
+                <th class="sortable" data-table="demo" data-col="label">Age group</th>
+                <th class="sortable" data-table="demo" data-col="value" style="text-align:right">Detections</th>
+                <th class="sortable" data-table="demo" data-col="pct" style="text-align:right">Share</th>
+                <th class="sortable" data-table="demo" data-col="rank" style="text-align:right">Rank</th>
+              </tr></thead>
+              <tbody id="demo-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ JURISDICTIONS PAGE ══════════ -->
+  <div class="page" id="page-jur">
+    <div class="section-layout">
+      <div class="sidebar">
+        <div>
+          <div class="sb-label">Analysis</div>
+          <div class="sb-title">By Jurisdiction</div>
+          <div class="sb-desc">State and territory breakdown of positive drug detections in 2024. NSW dominates at 43% — disproportionate to its ~32% population share.</div>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-stats">
+          <div><div class="sb-stat-num">38,774</div><div class="sb-stat-label">NSW</div></div>
+          <div><div class="sb-stat-num">21,714</div><div class="sb-stat-label">WA</div></div>
+          <div><div class="sb-stat-num">12,063</div><div class="sb-stat-label">QLD</div></div>
+          <div><div class="sb-stat-num">227</div><div class="sb-stat-label">ACT (lowest)</div></div>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="finding">
+          <div class="finding-tag">NSW &amp; WA dominance</div>
+          <div class="finding-text"><strong>NSW + WA = 67%</strong> of national drug detections despite ~43% combined population share — suggesting higher enforcement intensity or drug prevalence in these states.</div>
+        </div>
+        <div class="finding">
+          <div class="finding-tag">NT anomaly</div>
+          <div class="finding-text"><strong>NT's 3.3%</strong> share (2,980) is high relative to its ~250K population — consistent with known substance use challenges in remote communities.</div>
+        </div>
+        <div class="finding">
+          <div class="finding-tag">ACT lowest</div>
+          <div class="finding-text">ACT's <strong>227 detections</strong> (0.3%) aligns with its small, highly urbanised population and lower vehicle dependency.</div>
+        </div>
+      </div>
+      <div class="main">
+        <div class="row-2">
+          <div class="panel">
+            <div class="panel-title">Drug positives by state — 2024</div>
+            <div class="panel-sub">All detection stages combined. Scaled to NSW peak. Click a state to toggle it on/off across this page.</div>
+            <div id="jur-hbars" style="margin-top:8px"></div>
+            <div class="filter-row" id="jur-filters"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">National share — 2024</div>
+            <div class="panel-sub">Proportional breakdown, all 8 jurisdictions.</div>
+            <div style="display:flex; justify-content:center; padding-top:4px;">
+              <div id="chart-jur-pie" style="width:160px; height:160px;"></div>
+            </div>
+            <div id="jur-pie-legend" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px;"></div>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="mini-stat-num">89,254</div><div class="mini-stat-label">Total positive drug detections nationally in 2024</div></div>
+          <div class="mini-stat"><div class="mini-stat-num">67%</div><div class="mini-stat-label">Share held by NSW and WA combined</div></div>
+          <div class="mini-stat"><div class="mini-stat-num">8</div><div class="mini-stat-label">Jurisdictions contributing to national total</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Full jurisdiction ranking — 2024</div>
+          <div class="table-toolbar">
+            <div class="panel-sub" style="margin-bottom:0">Click column headers to sort. Toggling states above also filters this table.</div>
+            <button class="reset-link" onclick="resetTable('jur')">Reset order</button>
+          </div>
+          <table class="data-table">
+            <thead><tr>
+              <th class="sortable" data-table="jur" data-col="rank" style="text-align:right">Rank</th>
+              <th class="sortable" data-table="jur" data-col="label">Jurisdiction</th>
+              <th class="sortable" data-table="jur" data-col="value" style="text-align:right">Positive detections</th>
+              <th class="sortable" data-table="jur" data-col="pct" style="text-align:right">National share</th>
+            </tr></thead>
+            <tbody id="jur-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="js/charts.js"></script>
+</body>
+</html>
